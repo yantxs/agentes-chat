@@ -3157,6 +3157,8 @@ export interface OrgSettings {
   defaultAgentBudgetUsd?: number;
   /** Agents check what the team already did before acting outside (ADR 0064). On by default. */
   actionCheck: boolean;
+  /** Files may have a public link (ADR 0277). On by default; off ends every link. Absent from an older server. */
+  publicLinks?: boolean;
   /** Per provider, the models Automático picks per tier where the workspace chose its own (ADR 0087). */
   autoModels: Partial<Record<string, Partial<Record<ModelTier, string>>>>;
   /** People can send GIFs in chat (ADR 0091); only with `gifsAvailable` too. On by default. */
@@ -4564,6 +4566,13 @@ export interface Artifact {
    * Drive itself (ADR 0157, amendment 2026-11-17), and I made it or I'm an administrator.
    */
   canShare?: boolean;
+  /** I may turn its public link on or off (ADR 0277). Absent from an older server. */
+  canPublish?: boolean;
+  /**
+   * Its public link (ADR 0277): anyone with `/p/<token>` opens its current version, signed out, while the workspace
+   * allows public links. Null: none. Absent from an older server.
+   */
+  publicLink?: { token: string; since: string; by: string | null } | null;
   /** The Drive folder it is in; null = the top level. Absent from an older server. */
   folderId?: string | null;
   /** A live file's conversation (ADR 0199), once someone opened or wrote in it; null until then and for other kinds. */

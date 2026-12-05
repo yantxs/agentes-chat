@@ -621,6 +621,30 @@ function GeneralSection() {
       </div>
     </div>
   );
+  // Public links to files (ADR 0277): off ends every link the workspace had.
+  const publicLinksRow = (
+    <div className="settings-row ac-actrow">
+      <div className="settings-row__text ac-actrow__text">
+        <span className="ac-hintline">
+          <label className="settings-row__label" htmlFor="set-public-links">
+            {t("settings.publicLinks")}
+          </label>
+          <InfoHint name={t("common.about", { label: t("settings.publicLinks") })} id="set-public-links-hint">
+            {t("settings.publicLinksHelp")}
+          </InfoHint>
+        </span>
+      </div>
+      <div className="settings-row__control">
+        <Switch
+          id="set-public-links"
+          checked={settings.data?.publicLinks ?? true}
+          onCheckedChange={(on) => save({ publicLinks: on })}
+          disabled={!editable || !settings.data}
+          aria-describedby="set-public-links-hint"
+        />
+      </div>
+    </div>
+  );
   const workspaceCard = (
     <Card aria-label={t(modeKey(org, "settings.orgTitle"))}>
       <div className="settings-rows">
@@ -629,6 +653,7 @@ function GeneralSection() {
         {nameRow}
         {!personal && zoneRow}
         {checkRow}
+        {publicLinksRow}
         <WorkspaceApprovalsRow />
         {modeRow}
       </div>

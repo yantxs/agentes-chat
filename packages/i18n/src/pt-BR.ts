@@ -6175,6 +6175,7 @@ export const ptBR = {
         draft: "Salvar um rascunho",
       },
       vault_make_password: "Criar uma senha",
+      publish_artifact: "Dar um link público a um arquivo",
       pg_query: "Consultar {{target}}",
       request_approval: {
         merge: "Fazer merge de {{target}}",
@@ -16516,6 +16517,7 @@ export const ptBR = {
       read_artifact: "Ler arquivo do Drive",
       list_artifacts: "Listar arquivos do Drive",
       share_artifact: "Compartilhar arquivo",
+      publish_artifact: "Publicar arquivo",
       send_file_to_url: "Enviar arquivo para um app",
       read_spreadsheet: "Ler planilha",
       edit_spreadsheet: "Editar planilha",
@@ -17855,6 +17857,8 @@ export const ptBR = {
       formatUnavailable: "Este arquivo não pode ser salvo nesse formato.",
       sharingOpen: "Todos no workspace já veem este arquivo.",
       sharingForbidden: "Só quem está na conversa do arquivo muda quem vê.",
+      publicLinkForbidden: "Só quem edita o arquivo onde ele está dá a ele um link público.",
+      publicLinksOff: "Este workspace desligou os links públicos.",
       sharingEmpty: "Escolha quem vê.",
       sharingTooMany: "Escolha até {{max}} pessoas e {{max}} cargos.",
       notInDrive: "Isto vive só na conversa e não pode ser compartilhado.",
@@ -20071,6 +20075,10 @@ export const ptBR = {
     timezone: "Fuso horário",
     timezoneHelp: "As rotinas e os resumos usam este fuso.",
     actionCheck: "Agentes conferem o que o time já fez",
+    /** Links públicos de arquivos (ADR 0277). */
+    publicLinks: "Links públicos de arquivos",
+    publicLinksHelp:
+      "Quem tem o link público de um arquivo abre sem entrar, também fora do workspace. Desligar encerra todos os links na hora.",
     actionCheckPersonal: "Agentes conferem o que já foi feito",
     actionCheckHelp:
       "Antes de mandar e-mail, mensagem ou abrir PR, o agente vê se alguém do time já fez isso com a mesma pessoa ou lugar nos últimos 30 dias, e não repete.",
@@ -21558,6 +21566,11 @@ export const ptBR = {
     share_artifact: {
       label: "Compartilhar arquivo",
       description: "Traz para a conversa um arquivo que fez em outra (como uma DM), se quem pediu tem acesso.",
+    },
+    publish_artifact: {
+      label: "Publicar arquivo",
+      description:
+        "Dá a um arquivo do Drive um link público que qualquer pessoa abre sem entrar, depois que quem pediu aprova.",
     },
     send_file_to_url: {
       label: "Enviar arquivo para um app",
@@ -23936,6 +23949,15 @@ export const ptBR = {
     adminsPersonal: "Quem cuida daqui também vê.",
     copyLink: "Copiar link",
     copied: "Link copiado.",
+    /** O link público de um arquivo (ADR 0277): quem tiver abre a versão atual, sem entrar. */
+    public: {
+      toggle: "Qualquer pessoa com o link",
+      hint: "Abre a versão atual sem entrar, também fora do workspace.",
+      copy: "Copiar link público",
+      on: "Link público ligado e copiado.",
+      off: "Link público desligado. O endereço antigo não abre mais nada.",
+      disabled: "Os links públicos estão desligados neste workspace.",
+    },
     /** Ao lado de Copiar link enquanto só uma conversa privada vê o arquivo. */
     onlyHere: "Quem não está nesta conversa não vai abrir o link.",
     readOnly: "Só quem está na conversa muda quem vê.",
@@ -23984,6 +24006,10 @@ export const ptBR = {
    * a pessoa adiante e o código do erro quando a falha é nossa.
    */
   linkErrors: {
+    publicFile: {
+      title: "Esta página não é mais pública",
+      text: "O link foi desligado, ou o endereço está errado. Peça um novo a quem enviou.",
+    },
     signIn: {
       title: "Entre para abrir este link",
       text: "Depois de entrar, você volta direto para cá.",

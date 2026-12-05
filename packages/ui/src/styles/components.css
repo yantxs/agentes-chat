@@ -13378,6 +13378,31 @@ html:not([data-pointer]) .ac-carousel__arrow:focus-visible {
   justify-content: center;
   width: 32px;
 }
+/* A file's public link (ADR 0277), under who has access and set apart by space: its switch, and the link while on. */
+.ac-access__public {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+}
+.ac-access__public .ac-switch {
+  flex: none;
+  margin-right: var(--space-2);
+}
+/* Under the row's name: past its mark's column (32 and its 4) and the row's gap. */
+.ac-access__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 0 var(--space-2) calc(var(--space-8) + var(--space-3));
+}
+.ac-access__url {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink2);
+  font-size: 13.5px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
 
 /*
  * A card's horizon (`CardHorizon`): the sky's light tones in a low dither at the foot of a card with room to spare.

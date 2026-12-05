@@ -145,6 +145,8 @@ const ELSEWHERE = new Set([
   "propose_event",
   // An email to whoever runs the server, in a person's name (ADR 0160 §11): only a run a person is behind sends it.
   "send_feedback",
+  // A file's public link (ADR 0277): it reaches past the workspace, in a person's name.
+  "publish_artifact",
 ]);
 
 /** Long work's tools (ADR 0121), on the run's own work: `self`. */
@@ -255,6 +257,7 @@ const ASKS_ITSELF = new Set([
   "request_settings_change",
   "request_folder_access",
   "send_feedback",
+  "publish_artifact",
   "propose_event",
   "schedule_action",
 ]);

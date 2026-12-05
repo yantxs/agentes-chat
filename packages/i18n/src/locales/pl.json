@@ -6123,6 +6123,7 @@
         "draft": "Zapisać wersję roboczą"
       },
       "vault_make_password": "Utwórz hasło",
+      "publish_artifact": "Daj plikowi publiczny link",
       "pg_query": "Odpytaj {{target}}",
       "request_approval": {
         "merge": "Wykonaj merge {{target}}",
@@ -16976,6 +16977,7 @@
       "read_artifact": "Przeczytaj plik w Drive",
       "list_artifacts": "Wyświetl pliki w Drive",
       "share_artifact": "Udostępnij plik",
+      "publish_artifact": "Opublikuj plik",
       "send_file_to_url": "Wyślij plik do aplikacji",
       "read_spreadsheet": "Przeczytaj arkusz",
       "edit_spreadsheet": "Edytuj arkusz",
@@ -18403,6 +18405,8 @@
       "formatUnavailable": "Tego pliku nie da się zapisać w tym formacie.",
       "sharingOpen": "Cała przestrzeń robocza już widzi ten plik.",
       "sharingForbidden": "Tylko osoby z rozmowy, w której jest plik, zmieniają, kto go widzi.",
+      "publicLinkForbidden": "Publiczny link może dać tylko osoba, która edytuje plik tam, gdzie się znajduje.",
+      "publicLinksOff": "W tej przestrzeni roboczej publiczne linki są wyłączone.",
       "sharingEmpty": "Wybierz, kto to widzi.",
       "sharingTooMany": "Wybierz najwyżej {{max}} osób i {{max}} ról.",
       "notInDrive": "To istnieje tylko w swojej rozmowie, więc nie da się tego udostępnić.",
@@ -20582,6 +20586,8 @@
     "timezone": "Strefa czasowa",
     "timezoneHelp": "Rutyny i podsumowania używają tej strefy czasowej.",
     "actionCheck": "Agenci sprawdzają, co zespół już zrobił",
+    "publicLinks": "Publiczne linki do plików",
+    "publicLinksHelp": "Każdy, kto ma publiczny link do pliku, otwiera go bez logowania, także spoza przestrzeni roboczej. Wyłączenie od razu kończy wszystkie linki.",
     "actionCheckPersonal": "Agenci sprawdzają, co już zostało zrobione",
     "actionCheckHelp": "Przed e-mailem, wiadomością lub pull requestem agent sprawdza, czy ktoś z zespołu nie zrobił już tego samego wobec tej samej osoby lub miejsca w ciągu ostatnich 30 dni, i tego nie powtarza.",
     "actionCheckHelpPersonal": "Przed e-mailem lub wiadomością agent sprawdza, czy ty lub inny agent nie zrobiliście już tego wobec tej samej osoby lub miejsca w ciągu ostatnich 30 dni, i tego nie powtarza.",
@@ -21987,6 +21993,10 @@
     "share_artifact": {
       "label": "Udostępnij plik",
       "description": "Przenosi do rozmowy plik utworzony w innej (np. w wiadomości bezpośredniej), jeśli osoba pytająca ma do niego dostęp."
+    },
+    "publish_artifact": {
+      "label": "Opublikuj plik",
+      "description": "Daje plikowi z Drive publiczny link, który każdy otwiera bez logowania, gdy osoba, która o to prosiła, to zatwierdzi."
     },
     "send_file_to_url": {
       "label": "Wyślij plik do aplikacji",
@@ -24312,6 +24322,14 @@
     "adminsPersonal": "Osoby, które zarządzają tą przestrzenią, też to widzą.",
     "copyLink": "Kopiuj link",
     "copied": "Skopiowano link.",
+    "public": {
+      "toggle": "Każdy, kto ma link",
+      "hint": "Otwiera aktualną wersję bez logowania, także spoza przestrzeni roboczej.",
+      "copy": "Kopiuj publiczny link",
+      "on": "Publiczny link włączony i skopiowany.",
+      "off": "Publiczny link wyłączony. Stary adres nic już nie otwiera.",
+      "disabled": "W tej przestrzeni roboczej publiczne linki są wyłączone."
+    },
     "onlyHere": "Osoby spoza tej rozmowy nie otworzą linku.",
     "readOnly": "Tylko osoby z rozmowy zmieniają, kto to widzi.",
     "onlyYouLink": "Tylko ty możesz otworzyć ten link.",
@@ -24344,6 +24362,10 @@
     "saved": "Zapisano dostęp."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Ta strona nie jest już publiczna",
+      "text": "Jej link został wyłączony albo adres jest błędny. Poproś osobę, która go wysłała, o nowy."
+    },
     "signIn": {
       "title": "Zaloguj się, aby otworzyć ten link",
       "text": "Po zalogowaniu wrócisz prosto tutaj."

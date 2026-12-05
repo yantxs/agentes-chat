@@ -223,6 +223,9 @@ const Settings = z
     actionCheck: z.boolean().openapi({
       description: "Agents check what the team already did before acting outside (ADR 0064). On by default.",
     }),
+    publicLinks: z.boolean().openapi({
+      description: "Files may have a public link (ADR 0277). On by default; turning it off ends every link.",
+    }),
     autoModels: z.record(z.string(), z.partialRecord(ModelTier, z.string())).openapi({
       description:
         "Per provider, the models Automático picks per tier where the workspace chose its own (`{ openrouter: { small, medium, large } }`, ADR 0087); a tier left out is the provider's default.",
@@ -734,6 +737,10 @@ export function managementRoutes(deps: AppDeps) {
               .optional()
               .openapi({ description: "Monthly budget of every agent without its own." }),
             actionCheck: z.boolean().optional(),
+            publicLinks: z
+              .boolean()
+              .optional()
+              .openapi({ description: "false ends every public link of the workspace's files (ADR 0277)." }),
             autoModels: z.partialRecord(ProviderId, z.partialRecord(ModelTier, ModelId.nullable())).optional().openapi({
               description:
                 "Per provider and tier, one of that provider's models; null puts the tier back on its default.",

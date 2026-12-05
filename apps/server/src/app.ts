@@ -108,6 +108,7 @@ import { registerInstance } from "./routes/instance";
 import { registerIntegrationApi } from "./routes/integration-api";
 import { machineAppRoutes, registerMachinePublicRoutes } from "./routes/machines";
 import { type AppsRouteOptions, registerAppsRoot, registerOauthRoutes } from "./routes/oauth";
+import { registerPublicFiles } from "./routes/public-files";
 import { pushRelayRoutes } from "./routes/push-relay";
 import { registerWaitlist } from "./routes/waitlist";
 import { registerRoutineHooks, registerWebhookReceiver, webhookAdminRoutes } from "./routes/webhooks";
@@ -439,6 +440,8 @@ export function createApp(options: AppOptions) {
   if (options.services) {
     registerConnectScripts(app, { log, ...options.services });
     registerAppLinks(app, options.services.config);
+    // Public links to files (ADR 0277): before the web app, whose pages' rewriting must never touch one.
+    registerPublicFiles(app, { log, ...options.services });
     registerAppsRoot(app, { log, ...options.services }, { version, fetchDocument: options.appsFetchDocument });
   }
   app.notFound((c) =>

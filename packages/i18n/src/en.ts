@@ -6341,6 +6341,7 @@ export const en = {
         draft: "Save a draft",
       },
       vault_make_password: "Make a password",
+      publish_artifact: "Give a file a public link",
       pg_query: "Query {{target}}",
       request_approval: {
         merge: "Merge {{target}}",
@@ -16614,6 +16615,7 @@ export const en = {
       read_artifact: "Read file in Drive",
       list_artifacts: "List Drive files",
       share_artifact: "Share file",
+      publish_artifact: "Publish file",
       send_file_to_url: "Send a file to an app",
       read_spreadsheet: "Read spreadsheet",
       edit_spreadsheet: "Edit spreadsheet",
@@ -17980,6 +17982,8 @@ export const en = {
       formatUnavailable: "This file can't be saved in that format.",
       sharingOpen: "Everyone in the workspace sees this file already.",
       sharingForbidden: "Only who's in the file's conversation changes who sees it.",
+      publicLinkForbidden: "Only who edits the file where it lives gives it a public link.",
+      publicLinksOff: "This workspace has public links turned off.",
       sharingEmpty: "Choose who sees it.",
       sharingTooMany: "Choose at most {{max}} people and {{max}} roles.",
       notInDrive: "This lives only in its conversation, so it can't be shared.",
@@ -20350,6 +20354,10 @@ export const en = {
     timezone: "Time zone",
     timezoneHelp: "Routines and summaries use this time zone.",
     actionCheck: "Agents check what the team already did",
+    /** Public links to files (ADR 0277). */
+    publicLinks: "Public links to files",
+    publicLinksHelp:
+      "Anyone with a file's public link opens it without signing in, also outside the workspace. Turning this off ends every link at once.",
     actionCheckPersonal: "Agents check what was already done",
     actionCheckHelp:
       "Before an email, a message or a pull request, the agent checks whether anyone on the team already did it to the same person or place in the last 30 days, and doesn't repeat it.",
@@ -21850,6 +21858,11 @@ export const en = {
       label: "Share file",
       description:
         "Brings into the conversation a file it made in another one (such as a DM), if the person asking has access.",
+    },
+    publish_artifact: {
+      label: "Publish file",
+      description:
+        "Gives a Drive file a public link anyone can open without signing in, once the person who asked approves it.",
     },
     send_file_to_url: {
       label: "Send a file to an app",
@@ -24189,6 +24202,15 @@ export const en = {
     adminsPersonal: "The people who run this space see it too.",
     copyLink: "Copy link",
     copied: "Link copied.",
+    /** A file's public link (ADR 0277): anyone with it opens the current version, signed out. */
+    public: {
+      toggle: "Anyone with the link",
+      hint: "Opens the current version without signing in, also outside the workspace.",
+      copy: "Copy public link",
+      on: "Public link on and copied.",
+      off: "Public link off. The old address opens nothing now.",
+      disabled: "Public links are turned off in this workspace.",
+    },
     /** Beside Copiar link while only a private conversation sees the file. */
     onlyHere: "People outside this conversation won't open the link.",
     readOnly: "Only who's in the conversation changes who sees it.",
@@ -24237,6 +24259,10 @@ export const en = {
    * that gets them out, and the error's code on a failure of ours.
    */
   linkErrors: {
+    publicFile: {
+      title: "This page isn't public anymore",
+      text: "Its link was turned off, or the address is wrong. Ask whoever sent it for a new one.",
+    },
     signIn: {
       title: "Sign in to open this link",
       text: "Once you're in, you come right back here.",

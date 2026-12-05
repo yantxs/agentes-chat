@@ -6341,6 +6341,18 @@ export function useSetArtifactAccess(orgId: string) {
   });
 }
 
+/** A file's public link on or off (ADR 0277). The dialog says a failure itself. */
+export function useSetPublicLink(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { id: string; on: boolean }) => api.artifacts.setPublicLink(orgId, input.id, input.on),
+    meta: { silent: true },
+    onSuccess: (saved) => putArtifact(qc, orgId, saved),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.artifacts(orgId) }),
+  });
+}
+
 /** Uploads a file to the Drive, or a new version of `artifactId`. Errors are shown by the caller. */
 export function useUploadFile(orgId: string) {
   const api = useApi();

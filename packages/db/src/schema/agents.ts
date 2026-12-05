@@ -478,6 +478,11 @@ export const organizationSettings = pgTable("organization_settings", {
    * (`machines.spill_own`, ADR 0233). An admin turns it off for everyone; on without a row.
    */
   devicesHelp: boolean().notNull().default(true),
+  /**
+   * Whether files may have a public link (ADR 0277): who shares a file turns one on, and an agent asks a person first.
+   * An admin turns it off for everyone, which ends every link the workspace had. On without a row.
+   */
+  publicLinks: boolean().notNull().default(true),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 

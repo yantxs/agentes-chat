@@ -5893,6 +5893,7 @@
         "draft": "Guardar un borrador"
       },
       "vault_make_password": "Crear una contraseña",
+      "publish_artifact": "Dar un enlace público a un archivo",
       "pg_query": "Consultar {{target}}",
       "request_approval": {
         "merge": "Hacer merge de {{target}}",
@@ -16337,6 +16338,7 @@
       "read_artifact": "Leer archivo en Drive",
       "list_artifacts": "Listar archivos de Drive",
       "share_artifact": "Compartir archivo",
+      "publish_artifact": "Publicar archivo",
       "send_file_to_url": "Enviar un archivo a una app",
       "read_spreadsheet": "Leer hoja de cálculo",
       "edit_spreadsheet": "Editar hoja de cálculo",
@@ -17724,6 +17726,8 @@
       "formatUnavailable": "Este archivo no se puede guardar en ese formato.",
       "sharingOpen": "Todo el espacio de trabajo ya ve este archivo.",
       "sharingForbidden": "Solo quien está en la conversación del archivo cambia quién lo ve.",
+      "publicLinkForbidden": "Solo quien edita el archivo donde está le da un enlace público.",
+      "publicLinksOff": "Este espacio de trabajo tiene los enlaces públicos desactivados.",
       "sharingEmpty": "Elige quién lo ve.",
       "sharingTooMany": "Elige como máximo {{max}} personas y {{max}} roles.",
       "notInDrive": "Esto vive solo en su conversación, así que no se puede compartir.",
@@ -19873,6 +19877,8 @@
     "timezone": "Zona horaria",
     "timezoneHelp": "Las rutinas y los resúmenes usan esta zona horaria.",
     "actionCheck": "Los agentes revisan lo que el equipo ya hizo",
+    "publicLinks": "Enlaces públicos de archivos",
+    "publicLinksHelp": "Quien tenga el enlace público de un archivo lo abre sin iniciar sesión, también fuera del espacio de trabajo. Desactivarlo termina todos los enlaces al instante.",
     "actionCheckPersonal": "Los agentes revisan lo que ya se hizo",
     "actionCheckHelp": "Antes de enviar un correo, un mensaje o un pull request, el agente revisa si alguien del equipo ya lo hizo con la misma persona o en el mismo lugar en los últimos 30 días, y no lo repite.",
     "actionCheckHelpPersonal": "Antes de un correo o un mensaje, el agente revisa si tú u otro agente ya lo hicieron con la misma persona o lugar en los últimos 30 días, y no lo repite.",
@@ -21240,6 +21246,10 @@
     "share_artifact": {
       "label": "Compartir archivo",
       "description": "Trae a la conversación un archivo que creó en otra (como un mensaje directo), si quien pregunta tiene acceso."
+    },
+    "publish_artifact": {
+      "label": "Publicar archivo",
+      "description": "Da a un archivo del Drive un enlace público que cualquiera abre sin iniciar sesión, después de que quien lo pidió lo apruebe."
     },
     "send_file_to_url": {
       "label": "Enviar un archivo a una app",
@@ -23498,6 +23508,14 @@
     "adminsPersonal": "Quienes administran este espacio también lo ven.",
     "copyLink": "Copiar enlace",
     "copied": "Enlace copiado.",
+    "public": {
+      "toggle": "Cualquiera con el enlace",
+      "hint": "Abre la versión actual sin iniciar sesión, también fuera del espacio de trabajo.",
+      "copy": "Copiar enlace público",
+      "on": "Enlace público activado y copiado.",
+      "off": "Enlace público desactivado. La dirección anterior ya no abre nada.",
+      "disabled": "Los enlaces públicos están desactivados en este espacio de trabajo."
+    },
     "onlyHere": "Quien no está en esta conversación no podrá abrir el enlace.",
     "readOnly": "Solo quien está en la conversación cambia quién lo ve.",
     "onlyYouLink": "Solo tú puedes abrir este enlace.",
@@ -23530,6 +23548,10 @@
     "saved": "Acceso guardado."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Esta página ya no es pública",
+      "text": "Su enlace se desactivó, o la dirección está mal. Pide uno nuevo a quien te lo envió."
+    },
     "signIn": {
       "title": "Inicia sesión para abrir este enlace",
       "text": "Después de iniciar sesión, vuelves directo aquí."

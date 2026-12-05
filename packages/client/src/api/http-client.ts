@@ -1843,6 +1843,8 @@ export function createHttpApi(options: TransportOptions = {}): HttpApi {
         request<ArtifactDetail>(`${org(orgId)}/artifacts/${enc(id)}/versions`, { json: input }),
       setAccess: (orgId, id, access) =>
         request<Artifact>(`${org(orgId)}/artifacts/${enc(id)}/access`, { method: "PUT", json: access }),
+      setPublicLink: (orgId, id, on) =>
+        request<Artifact>(`${org(orgId)}/artifacts/${enc(id)}/public-link`, { method: "PUT", json: { on } }),
       remove: (orgId, id) => request<void>(`${org(orgId)}/artifacts/${enc(id)}`, { method: "DELETE" }),
       rename: (orgId, id, title) =>
         request<Artifact>(`${org(orgId)}/artifacts/${enc(id)}`, { method: "PATCH", json: { title } }),

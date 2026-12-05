@@ -41,6 +41,7 @@ import {
   setFileAccess,
   setFileSharing,
   setFileWave,
+  setPublicLink,
   storedArtifactFile,
   updateArtifact,
   updateFolder,
@@ -297,6 +298,14 @@ export const Artifact = z
     canShare: z.boolean().openapi({
       description:
         "I may change its sharing: it lives in a conversation not everyone reads, and I read it there; or it is a file of the Drive itself, and I made it or I'm an administrator.",
+    }),
+    canPublish: z.boolean().openapi({
+      description:
+        "I may turn its public link on or off (ADR 0277): I edit it and read it where it lives, or it is a file of the Drive itself I made or administer.",
+    }),
+    publicLink: z.object({ token: z.string(), since: z.string(), by: z.string().nullable() }).nullable().openapi({
+      description:
+        "Its public link (ADR 0277): anyone with `/p/<token>` on this server opens its current version, signed out, while the workspace allows public links. Null: none.",
     }),
     conversation: FileConversation.nullable().optional().openapi({
       description:
@@ -856,6 +865,28 @@ export function artifactRoutes(deps: AppDeps) {
       const { orgId, artifactId } = c.req.valid("param");
       const userId = c.get("user").id;
       const saved = await setFileAccess(artifacts(), userId, orgId, artifactId, c.req.valid("json"));
+      return c.json(await withFacts(userId, orgId, saved), 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/organizations/{orgId}/artifacts/{artifactId}/public-link",
+      tags,
+      security,
+      summary:
+        "Turns a file's public link on or off (ADR 0277): anyone with it opens the file's current version, signed out. On again keeps the same link; off ends it. 403 `artifact.public_link_forbidden` for who may not, `artifact.public_links_off` where the workspace turned them off",
+      request: {
+        params: ArtifactParams,
+        body: body(z.object({ on: z.boolean().openapi({ description: "true gives it a link, false ends it." }) })),
+      },
+      responses: { 200: json(Artifact), ...errors },
+    }),
+    async (c) => {
+      const { orgId, artifactId } = c.req.valid("param");
+      const userId = c.get("user").id;
+      const saved = await setPublicLink(artifacts(), userId, orgId, artifactId, c.req.valid("json").on);
       return c.json(await withFacts(userId, orgId, saved), 200);
     },
   );

@@ -251,6 +251,7 @@ const FILE_FIELD: Readonly<Record<string, string>> = {
   read_artifact: "artifact_id",
   update_artifact: "artifact_id",
   share_artifact: "artifact_id",
+  publish_artifact: "artifact_id",
   import_file: "artifact_id",
   read_spreadsheet: "file",
   edit_spreadsheet: "file",

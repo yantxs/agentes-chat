@@ -5480,6 +5480,7 @@
         "draft": "초안 저장"
       },
       "vault_make_password": "비밀번호 만들기",
+      "publish_artifact": "파일에 공개 링크 만들기",
       "pg_query": "{{target}} 조회",
       "request_approval": {
         "merge": "{{target}} 병합",
@@ -15261,6 +15262,7 @@
       "read_artifact": "Drive 파일 읽기",
       "list_artifacts": "Drive 파일 목록 조회",
       "share_artifact": "파일 공유",
+      "publish_artifact": "파일 공개",
       "send_file_to_url": "앱에 파일 보내기",
       "read_spreadsheet": "스프레드시트 읽기",
       "edit_spreadsheet": "스프레드시트 편집",
@@ -16574,6 +16576,8 @@
       "formatUnavailable": "이 파일은 그 형식으로 저장할 수 없어요.",
       "sharingOpen": "워크스페이스 전체가 이미 이 파일을 볼 수 있어요.",
       "sharingForbidden": "볼 수 있는 사람은 파일이 있는 대화의 사람만 바꿀 수 있어요.",
+      "publicLinkForbidden": "파일이 있는 곳에서 그 파일을 편집할 수 있는 사람만 공개 링크를 만들 수 있어요.",
+      "publicLinksOff": "이 워크스페이스는 공개 링크가 꺼져 있어요.",
       "sharingEmpty": "볼 수 있는 사람을 선택하세요.",
       "sharingTooMany": "사람은 최대 {{max}}명, 역할은 최대 {{max}}개까지 선택할 수 있어요.",
       "notInDrive": "이것은 대화 안에만 있어서 공유할 수 없어요.",
@@ -18663,6 +18667,8 @@
     "timezone": "시간대",
     "timezoneHelp": "루틴과 요약은 이 시간대를 사용해요.",
     "actionCheck": "에이전트가 팀이 이미 한 일을 확인해요",
+    "publicLinks": "파일 공개 링크",
+    "publicLinksHelp": "파일의 공개 링크가 있는 사람은 로그인하지 않고, 워크스페이스 밖에서도 열 수 있어요. 끄면 모든 링크가 바로 끝나요.",
     "actionCheckPersonal": "에이전트가 이미 한 일을 확인해요",
     "actionCheckHelp": "이메일, 메시지, 풀 리퀘스트를 보내기 전에 지난 30일 동안 팀의 누군가가 같은 사람이나 같은 곳에 이미 같은 일을 했는지 확인하고, 반복하지 않아요.",
     "actionCheckHelpPersonal": "이메일이나 메시지를 보내기 전에, 지난 30일 동안 나나 다른 에이전트가 같은 사람이나 장소에 이미 했는지 확인하고 반복하지 않아요.",
@@ -19976,6 +19982,10 @@
     "share_artifact": {
       "label": "파일 공유",
       "description": "요청한 사람에게 접근 권한이 있다면, 다른 대화(DM 등)에서 만든 파일을 이 대화로 가져와요."
+    },
+    "publish_artifact": {
+      "label": "파일 공개",
+      "description": "요청한 사람이 승인하면, Drive 파일에 누구나 로그인 없이 여는 공개 링크를 만들어요."
     },
     "send_file_to_url": {
       "label": "앱에 파일 보내기",
@@ -22105,6 +22115,14 @@
     "adminsPersonal": "여기를 관리하는 사람도 볼 수 있어요.",
     "copyLink": "링크 복사",
     "copied": "링크를 복사했어요.",
+    "public": {
+      "toggle": "링크가 있는 모든 사람",
+      "hint": "로그인 없이 최신 버전을 열어요. 워크스페이스 밖에서도 열 수 있어요.",
+      "copy": "공개 링크 복사",
+      "on": "공개 링크를 켜고 복사했어요.",
+      "off": "공개 링크를 껐어요. 예전 주소로는 아무것도 열리지 않아요.",
+      "disabled": "이 워크스페이스는 공개 링크가 꺼져 있어요."
+    },
     "onlyHere": "이 대화에 없는 사람은 링크를 열 수 없어요.",
     "readOnly": "볼 수 있는 사람은 대화에 있는 사람만 바꿀 수 있어요.",
     "onlyYouLink": "이 링크는 나만 열 수 있어요.",
@@ -22137,6 +22155,10 @@
     "saved": "접근 권한을 저장했어요."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "이 페이지는 더 이상 공개되지 않아요",
+      "text": "링크가 꺼졌거나 주소가 잘못됐어요. 보낸 사람에게 새 링크를 요청하세요."
+    },
     "signIn": {
       "title": "이 링크를 열려면 로그인하세요",
       "text": "로그인하면 바로 여기로 돌아와요."

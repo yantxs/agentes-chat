@@ -5482,6 +5482,7 @@
         "draft": "保存草稿"
       },
       "vault_make_password": "创建密码",
+      "publish_artifact": "为文件创建公开链接",
       "pg_query": "查询 {{target}}",
       "request_approval": {
         "merge": "合并 {{target}}",
@@ -15336,6 +15337,7 @@
       "read_artifact": "读取 Drive 中的文件",
       "list_artifacts": "列出 Drive 文件",
       "share_artifact": "分享文件",
+      "publish_artifact": "发布文件",
       "send_file_to_url": "把文件发送到应用",
       "read_spreadsheet": "读取电子表格",
       "edit_spreadsheet": "编辑电子表格",
@@ -16649,6 +16651,8 @@
       "formatUnavailable": "这个文件无法保存为这种格式。",
       "sharingOpen": "整个工作区已经能看到这个文件。",
       "sharingForbidden": "只有文件所在对话里的人能更改谁能看到。",
+      "publicLinkForbidden": "只有能在文件所在之处编辑它的人，才能为它创建公开链接。",
+      "publicLinksOff": "此工作区已关闭公开链接。",
       "sharingEmpty": "请选择谁能看到。",
       "sharingTooMany": "最多选择 {{max}} 个人和 {{max}} 个角色。",
       "notInDrive": "它只存在于自己的对话中，所以无法共享。",
@@ -18740,6 +18744,8 @@
     "timezone": "时区",
     "timezoneHelp": "例行工作和摘要使用此时区。",
     "actionCheck": "智能体会检查团队已经做过的事",
+    "publicLinks": "文件的公开链接",
+    "publicLinksHelp": "拥有文件公开链接的任何人都无需登录即可打开，工作区之外也可以。关闭后所有链接立即失效。",
     "actionCheckPersonal": "智能体会检查已经做过的事",
     "actionCheckHelp": "在发送邮件、消息或 Pull Request 之前，智能体会检查过去 30 天内团队中是否已有人对同一个人或同一个地方做过同样的事，避免重复。",
     "actionCheckHelpPersonal": "在发送邮件或消息之前，智能体会检查过去 30 天内你或其他智能体是否已经对同一个人或地方做过，避免重复。",
@@ -20060,6 +20066,10 @@
     "share_artifact": {
       "label": "分享文件",
       "description": "把它在另一个对话（例如私信）中创建的文件带到当前对话中，前提是提出请求的人有访问权限。"
+    },
+    "publish_artifact": {
+      "label": "发布文件",
+      "description": "在提出请求的人批准后，为 Drive 文件创建任何人无需登录即可打开的公开链接。"
     },
     "send_file_to_url": {
       "label": "把文件发送到应用",
@@ -22296,6 +22306,14 @@
     "adminsPersonal": "管理这里的人也能看到。",
     "copyLink": "复制链接",
     "copied": "链接已复制。",
+    "public": {
+      "toggle": "任何拥有链接的人",
+      "hint": "无需登录即可打开最新版本，工作区之外也可以。",
+      "copy": "复制公开链接",
+      "on": "公开链接已开启并复制。",
+      "off": "公开链接已关闭。旧地址不再能打开任何内容。",
+      "disabled": "此工作区已关闭公开链接。"
+    },
     "onlyHere": "不在这个对话里的人打不开这个链接。",
     "readOnly": "只有对话里的人能更改谁能看到。",
     "onlyYouLink": "只有你能打开这个链接。",
@@ -22328,6 +22346,10 @@
     "saved": "访问设置已保存。"
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "此页面已不再公开",
+      "text": "它的链接已被关闭，或地址有误。请向发送者要一个新链接。"
+    },
     "signIn": {
       "title": "登录后打开这个链接",
       "text": "登录后，你会直接回到这里。"

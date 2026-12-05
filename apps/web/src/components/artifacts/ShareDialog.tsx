@@ -1,5 +1,5 @@
 import type { AccessLevel, Artifact, ArtifactAccess, ArtifactAccessRow } from "@agenteschat/client";
-import { useRoles, useSetArtifactAccess } from "@agenteschat/client";
+import { useRoles, useSetArtifactAccess, useSetPublicLink, useSettings } from "@agenteschat/client";
 import { onlyItsConversation } from "@agenteschat/client/lib/drive";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { joinNames } from "@agenteschat/client/lib/format";
@@ -15,6 +15,7 @@ import {
   Button,
   Icon,
   RoleMark,
+  Switch,
 } from "@agenteschat/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -247,6 +248,7 @@ export function ShareDialog({ artifact, onClose }: { artifact: Artifact; onClose
         cancel: t("common.cancel"),
         save: t("common.save"),
       }}
+      after={<PublicLinkRow artifact={artifact} />}
       footerStart={
         <Button
           icon="link"
@@ -283,5 +285,73 @@ export function ShareDialog({ artifact, onClose }: { artifact: Artifact; onClose
       }
       onClose={onClose}
     />
+  );
+}
+
+/** Where a public link opens (ADR 0277), on this server's own address. */
+export const publicFileLink = (origin: string, token: string) => `${origin.replace(/\/+$/, "")}/p/${token}`;
+
+/**
+ * A file's public link (ADR 0277), under who has access: anyone with it opens the current version, signed out. It
+ * saves at once, apart from Salvar; on, the link is copied and shown with its own Copiar. Who may not change it sees
+ * it as it is; where the workspace turned public links off, the switch says so.
+ */
+function PublicLinkRow({ artifact }: { artifact: Artifact }) {
+  const { t, i18n } = useTranslation();
+  const { org } = useOrg();
+  const toast = useToast();
+  const settings = useSettings(org.id);
+  const set = useSetPublicLink(org.id);
+  const [link, setLink] = useState(artifact.publicLink ?? null);
+  // An older server says nothing of public links: no row.
+  if (artifact.canPublish === undefined) return null;
+  const allowed = settings.data?.publicLinks ?? true;
+  if (!artifact.canPublish && !link) return null;
+  const url = link ? publicFileLink(publicOrigin(), link.token) : null;
+  const copy = (to: string, said: string) => void copyText(to, () => toast.show(said, "success"));
+  return (
+    <div className="ac-access__public">
+      <div className="ac-access__row">
+        <span className="ac-access__lead">
+          <Icon name="globe" />
+        </span>
+        <label className="ac-access__who" htmlFor="share-public">
+          <span className="ac-access__name">{t("share.public.toggle")}</span>
+          <span className="ac-access__detail" id="share-public-hint">
+            {allowed ? t("share.public.hint") : t("share.public.disabled")}
+          </span>
+        </label>
+        <Switch
+          id="share-public"
+          checked={Boolean(link)}
+          disabled={!artifact.canPublish || set.isPending || (!link && !allowed)}
+          aria-describedby="share-public-hint"
+          onCheckedChange={(on) =>
+            set.mutate(
+              { id: artifact.id, on },
+              {
+                onSuccess: (saved) => {
+                  const next = saved.publicLink ?? null;
+                  setLink(next);
+                  if (next) copy(publicFileLink(publicOrigin(), next.token), t("share.public.on"));
+                  else toast.show(t("share.public.off"), "success");
+                },
+                onError: (e) => toast.show(errorText(t, e, i18n.language), "error"),
+              },
+            )
+          }
+        />
+      </div>
+      {url && (
+        <div className="ac-access__link">
+          <span className="ac-access__url" title={url}>
+            {url}
+          </span>
+          <Button size="sm" icon="link" onClick={() => copy(url, t("share.copied"))}>
+            {t("share.public.copy")}
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }

@@ -63,6 +63,8 @@ export interface AccessDialogProps<L extends string = string> {
   labels: AccessDialogLabels;
   /** Before the buttons: another way to go ("Definir para a pasta…"). */
   footerStart?: ReactNode;
+  /** Under the list, what else reaches it that isn't a level (a file's public link): it saves itself. */
+  after?: ReactNode;
   /** Who may only look: the list as it is, no way to add or change anyone, and Fechar alone. */
   readOnly?: boolean;
   saving?: boolean;
@@ -126,6 +128,7 @@ export function AccessDialog<L extends string = string>({
   onLevelChange,
   labels,
   footerStart,
+  after,
   readOnly,
   saving,
   onSave,
@@ -198,6 +201,7 @@ export function AccessDialog<L extends string = string>({
               />
             ))}
           </div>
+          {after}
         </DialogBody>
       </Locked>
       {/* Another way to go is the footer's note: Cancelar and Salvar stay one group, never split by it. */}

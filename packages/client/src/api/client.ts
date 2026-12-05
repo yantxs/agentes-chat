@@ -2236,6 +2236,11 @@ export interface ApiClient {
      * change it.
      */
     setAccess(orgId: string, id: string, access: Omit<ArtifactAccess, "limited">): Promise<Artifact>;
+    /**
+     * Its public link on or off (ADR 0277); 403 `artifact.public_link_forbidden` for who may not, and
+     * `artifact.public_links_off` where the workspace turned public links off.
+     */
+    setPublicLink(orgId: string, id: string, on: boolean): Promise<Artifact>;
     /** To the trash for 30 days (403 `artifact.delete_forbidden`). */
     remove(orgId: string, id: string): Promise<void>;
     /** A Drive file's new name (no new version). */

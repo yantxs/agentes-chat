@@ -1,5 +1,5 @@
 import type { PubSub } from "@agenteschat/adapters";
-import { and, asc, type Database, desc, eq, gte, inArray, isNull, lt, schema, sql } from "@agenteschat/db";
+import { and, asc, type Database, desc, eq, gte, inArray, isNotNull, isNull, lt, schema, sql } from "@agenteschat/db";
 import { MODEL_TIERS, type ModelTier } from "@agenteschat/providers";
 import { othersPersonalTools } from "./agent-audit";
 import { getAgent } from "./agents";
@@ -88,6 +88,8 @@ export interface OrgSettings extends MediaSettings {
   defaultAgentBudgetNanoUsd: number;
   /** Agents check what the team already did before an outside action (ADR 0064). On by default. */
   actionCheck: boolean;
+  /** Files may have a public link (ADR 0277). On by default; off ends every link the workspace had. */
+  publicLinks: boolean;
   /** People can send voice messages (ADR 0100); they also need `voiceAvailable`. On by default. */
   voiceMessages: boolean;
   /** Per provider, the models "Automático" picks per tier where the workspace chose its own (ADR 0087). */
@@ -123,6 +125,7 @@ export async function getOrgSettings(db: Database, actorId: string, orgId: strin
     teamSize: TEAM_SIZES.includes(s?.teamSize as TeamSize) ? (s?.teamSize as TeamSize) : null,
     defaultAgentBudgetNanoUsd: s?.defaultAgentBudgetNanoUsd ?? DEFAULT_AGENT_BUDGET_NANO_USD,
     actionCheck: s?.actionCheck ?? true,
+    publicLinks: s?.publicLinks ?? true,
     voiceMessages: s?.voiceMessages ?? true,
     autoModels: (s?.autoModels ?? {}) as AutoModels,
     mode: isWorkspaceMode(s?.mode) ? s.mode : "team",
@@ -270,6 +273,7 @@ export async function updateOrgSettings(
         ? { defaultAgentBudgetNanoUsd: Math.round(input.defaultAgentBudgetNanoUsd) }
         : {}),
       ...(input.actionCheck !== undefined ? { actionCheck: input.actionCheck } : {}),
+      ...(input.publicLinks !== undefined ? { publicLinks: input.publicLinks } : {}),
       ...(input.voiceMessages !== undefined ? { voiceMessages: input.voiceMessages } : {}),
       ...(input.gifs !== undefined ? { gifs: input.gifs } : {}),
       ...(input.gifRating !== undefined ? { gifRating: input.gifRating } : {}),
@@ -288,6 +292,23 @@ export async function updateOrgSettings(
         .insert(organizationSettings)
         .values({ orgId, ...settings })
         .onConflictDoUpdate({ target: organizationSettings.orgId, set: { ...settings, updatedAt: new Date() } });
+    }
+    if (input.publicLinks === false) {
+      // Off ends every link (ADR 0277): turned on again, no address from before opens anything.
+      const ended = await tx
+        .update(schema.artifacts)
+        .set({ publicToken: null, publicSince: null, publicBy: null })
+        .where(and(eq(schema.artifacts.orgId, orgId), isNotNull(schema.artifacts.publicToken)))
+        .returning({ id: schema.artifacts.id });
+      if (ended.length > 0) {
+        await recordAudit(tx, {
+          orgId,
+          actor: { type: "person", id: actorId },
+          action: "organization.public_links_ended",
+          target: { type: "organization", id: orgId },
+          details: { files: ended.length },
+        });
+      }
     }
     if (input.mode !== undefined && modeBefore !== input.mode) {
       await recordAudit(tx, {

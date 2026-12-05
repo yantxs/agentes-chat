@@ -6,6 +6,8 @@ import {
   useArtifact,
   useRoles,
   useSetArtifactAccess,
+  useSetPublicLink,
+  useSettings,
 } from "@agenteschat/client";
 import { errorText } from "@agenteschat/client/lib/errors";
 import { joinNames } from "@agenteschat/client/lib/format";
@@ -21,6 +23,8 @@ import {
   Button,
   EmptyState,
   GroupedFooter,
+  GroupedList,
+  GroupedRow,
   Locked,
   RoleMark,
   SheetBar,
@@ -288,10 +292,69 @@ function Form({
           />
         </View>
         <GroupedFooter>{t(modeKey(org, "share.admins"))}</GroupedFooter>
+        <PublicLink file={a} />
         {readOnly ? null : <Button variant="primary" wide label={t("common.save")} onPress={keep} />}
         <Button variant="secondary" wide icon="link" label={t("share.copyLink")} onPress={() => void copy()} />
       </Locked>
     </SheetScreen>
+  );
+}
+
+/**
+ * A file's public link (ADR 0277), as on the web: anyone with it opens the current version, signed out. It saves at
+ * once, apart from Salvar; on, the link is copied, and Copiar link público copies it again.
+ */
+function PublicLink({ file }: { file: NonNullable<ReturnType<typeof useArtifact>["data"]> }) {
+  const { t, i18n } = useTranslation();
+  const orgId = useOrgId();
+  const toast = useToast();
+  const settings = useSettings(orgId);
+  const set = useSetPublicLink(orgId);
+  const [link, setLink] = useState(file.publicLink ?? null);
+  // An older server says nothing of public links: no row.
+  if (file.canPublish === undefined || (!file.canPublish && !link)) return null;
+  const allowed = settings.data?.publicLinks ?? true;
+  const urlOf = (token: string) => `${serverUrl().replace(/\/+$/, "")}/p/${token}`;
+  const copy = async (url: string, title: string) => {
+    const ok = await copyText(url, { confirm: () => toast({ title, icon: "link" }) });
+    if (ok) successHaptic();
+    else toast({ title: t("mobile.app.failed"), icon: "x" });
+  };
+  return (
+    <>
+      <GroupedList>
+        <GroupedRow
+          label={t("share.public.toggle")}
+          labelLines={2}
+          toggle={Boolean(link)}
+          disabled={!file.canPublish || set.isPending || (!link && !allowed)}
+          onPress={() =>
+            set.mutate(
+              { id: file.id, on: !link },
+              {
+                onSuccess: (saved) => {
+                  const next = saved.publicLink ?? null;
+                  setLink(next);
+                  if (next) void copy(urlOf(next.token), t("share.public.on"));
+                  else toast({ title: t("share.public.off") });
+                },
+                onError: (e) => toast({ title: errorText(t, e, i18n.language), icon: "x" }),
+              },
+            )
+          }
+        />
+      </GroupedList>
+      <GroupedFooter>{allowed ? t("share.public.hint") : t("share.public.disabled")}</GroupedFooter>
+      {link ? (
+        <Button
+          variant="secondary"
+          wide
+          icon="link"
+          label={t("share.public.copy")}
+          onPress={() => void copy(urlOf(link.token), t("share.copied"))}
+        />
+      ) : null}
+    </>
   );
 }
 

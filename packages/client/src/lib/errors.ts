@@ -112,6 +112,8 @@ const KNOWN = {
   "artifact.format_unavailable": "errors.artifact.formatUnavailable",
   "artifact.sharing_open": "errors.artifact.sharingOpen",
   "artifact.sharing_forbidden": "errors.artifact.sharingForbidden",
+  "artifact.public_link_forbidden": "errors.artifact.publicLinkForbidden",
+  "artifact.public_links_off": "errors.artifact.publicLinksOff",
   "artifact.sharing_empty": "errors.artifact.sharingEmpty",
   "artifact.sharing_too_many": "errors.artifact.sharingTooMany",
   "artifact.not_in_drive": "errors.artifact.notInDrive",

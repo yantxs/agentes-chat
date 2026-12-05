@@ -78,6 +78,7 @@ export const BUILTIN_TOOLS: Record<string, string[]> = {
   "drive:write": [
     "create_artifact",
     "update_artifact",
+    "publish_artifact",
     "move_files",
     "create_spreadsheet",
     "edit_spreadsheet",
@@ -237,6 +238,11 @@ export const BUILTIN_TOOL_INFO: Record<string, { label: string; description: str
   },
   create_artifact: { label: "Create file", description: "Creates a document, table, diff, diagram or page." },
   update_artifact: { label: "Update file", description: "Saves a new version of a file." },
+  publish_artifact: {
+    label: "Publish file",
+    description:
+      "Gives a Drive file a public link anyone can open without signing in, once the person who asked approves it.",
+  },
   move_files: { label: "Move files", description: "Puts Drive files in a folder, without posting them." },
   // Live files (ADR 0196 §6) and images onto a canvas (ADR 0197).
   read_spreadsheet: { label: "Read spreadsheet", description: "Reads a spreadsheet's cells and formulas." },

@@ -14034,6 +14034,9 @@
   "approval.titles.vault_make_password": {
     "value": "Make a password"
   },
+  "approval.titles.publish_artifact": {
+    "value": "Give a file a public link"
+  },
   "approval.titles.pg_query": {
     "value": "Query {{target}}"
   },
@@ -38949,6 +38952,9 @@
   "toolNames.label.share_artifact": {
     "value": "Share file"
   },
+  "toolNames.label.publish_artifact": {
+    "value": "Publish file"
+  },
   "toolNames.label.send_file_to_url": {
     "value": "Send a file to an app"
   },
@@ -42251,6 +42257,12 @@
   },
   "errors.artifact.sharingForbidden": {
     "value": "Only who's in the file's conversation changes who sees it."
+  },
+  "errors.artifact.publicLinkForbidden": {
+    "value": "Only who edits the file where it lives gives it a public link."
+  },
+  "errors.artifact.publicLinksOff": {
+    "value": "This workspace has public links turned off."
   },
   "errors.artifact.sharingEmpty": {
     "value": "Choose who sees it."
@@ -47594,6 +47606,12 @@
   "settings.actionCheck": {
     "value": "Agents check what the team already did"
   },
+  "settings.publicLinks": {
+    "value": "Public links to files"
+  },
+  "settings.publicLinksHelp": {
+    "value": "Anyone with a file's public link opens it without signing in, also outside the workspace. Turning this off ends every link at once."
+  },
   "settings.actionCheckPersonal": {
     "value": "Agents check what was already done"
   },
@@ -50979,6 +50997,12 @@
   },
   "builtinTools.share_artifact.description": {
     "value": "Brings into the conversation a file it made in another one (such as a DM), if the person asking has access."
+  },
+  "builtinTools.publish_artifact.label": {
+    "value": "Publish file"
+  },
+  "builtinTools.publish_artifact.description": {
+    "value": "Gives a Drive file a public link anyone can open without signing in, once the person who asked approves it."
   },
   "builtinTools.send_file_to_url.label": {
     "value": "Send a file to an app"
@@ -55944,6 +55968,24 @@
   "share.copied": {
     "value": "Link copied."
   },
+  "share.public.toggle": {
+    "value": "Anyone with the link"
+  },
+  "share.public.hint": {
+    "value": "Opens the current version without signing in, also outside the workspace."
+  },
+  "share.public.copy": {
+    "value": "Copy public link"
+  },
+  "share.public.on": {
+    "value": "Public link on and copied."
+  },
+  "share.public.off": {
+    "value": "Public link off. The old address opens nothing now."
+  },
+  "share.public.disabled": {
+    "value": "Public links are turned off in this workspace."
+  },
   "share.onlyHere": {
     "value": "People outside this conversation won't open the link."
   },
@@ -56027,6 +56069,12 @@
   },
   "share.saved": {
     "value": "Access saved."
+  },
+  "linkErrors.publicFile.title": {
+    "value": "This page isn't public anymore"
+  },
+  "linkErrors.publicFile.text": {
+    "value": "Its link was turned off, or the address is wrong. Ask whoever sent it for a new one."
   },
   "linkErrors.signIn.title": {
     "value": "Sign in to open this link"

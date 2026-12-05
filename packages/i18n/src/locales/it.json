@@ -5906,6 +5906,7 @@
         "draft": "Salvare una bozza"
       },
       "vault_make_password": "Crea una password",
+      "publish_artifact": "Dare un link pubblico a un file",
       "pg_query": "Interroga {{target}}",
       "request_approval": {
         "merge": "Fai il merge di {{target}}",
@@ -16437,6 +16438,7 @@
       "read_artifact": "Leggi file in Drive",
       "list_artifacts": "Elenca file di Drive",
       "share_artifact": "Condividi file",
+      "publish_artifact": "Pubblica file",
       "send_file_to_url": "Invia un file a un'app",
       "read_spreadsheet": "Leggi foglio di calcolo",
       "edit_spreadsheet": "Modifica foglio di calcolo",
@@ -17824,6 +17826,8 @@
       "formatUnavailable": "Questo file non si può salvare in quel formato.",
       "sharingOpen": "Tutto lo spazio di lavoro vede già questo file.",
       "sharingForbidden": "Solo chi è nella conversazione del file cambia chi lo vede.",
+      "publicLinkForbidden": "Solo chi modifica il file dove si trova può dargli un link pubblico.",
+      "publicLinksOff": "In questo spazio di lavoro i link pubblici sono disattivati.",
       "sharingEmpty": "Scegli chi lo vede.",
       "sharingTooMany": "Scegli al massimo {{max}} persone e {{max}} ruoli.",
       "notInDrive": "Questo vive solo nella sua conversazione, quindi non si può condividere.",
@@ -19973,6 +19977,8 @@
     "timezone": "Fuso orario",
     "timezoneHelp": "Routine e riepiloghi usano questo fuso orario.",
     "actionCheck": "Gli agenti controllano cosa ha già fatto il team",
+    "publicLinks": "Link pubblici dei file",
+    "publicLinksHelp": "Chiunque abbia il link pubblico di un file lo apre senza accedere, anche fuori dallo spazio di lavoro. Disattivarli chiude subito tutti i link.",
     "actionCheckPersonal": "Gli agenti controllano cosa è già stato fatto",
     "actionCheckHelp": "Prima di un'email, un messaggio o una pull request, l'agente controlla se qualcuno del team l'ha già fatto alla stessa persona o nello stesso posto negli ultimi 30 giorni, e non lo ripete.",
     "actionCheckHelpPersonal": "Prima di un'email o di un messaggio, l'agente controlla se tu o un altro agente l'avete già fatto con la stessa persona o nello stesso posto negli ultimi 30 giorni, e non lo ripete.",
@@ -21347,6 +21353,10 @@
     "share_artifact": {
       "label": "Condividi file",
       "description": "Porta nella conversazione un file creato in un'altra (come un messaggio diretto), se chi chiede ha accesso."
+    },
+    "publish_artifact": {
+      "label": "Pubblica file",
+      "description": "Dà a un file del Drive un link pubblico che chiunque apre senza accedere, dopo che chi l'ha chiesto lo approva."
     },
     "send_file_to_url": {
       "label": "Invia un file a un'app",
@@ -23666,6 +23676,14 @@
     "adminsPersonal": "Lo vede anche chi gestisce questo spazio.",
     "copyLink": "Copia link",
     "copied": "Link copiato.",
+    "public": {
+      "toggle": "Chiunque abbia il link",
+      "hint": "Apre la versione attuale senza accedere, anche fuori dallo spazio di lavoro.",
+      "copy": "Copia link pubblico",
+      "on": "Link pubblico attivato e copiato.",
+      "off": "Link pubblico disattivato. Il vecchio indirizzo non apre più nulla.",
+      "disabled": "I link pubblici sono disattivati in questo spazio di lavoro."
+    },
     "onlyHere": "Chi non è in questa conversazione non aprirà il link.",
     "readOnly": "Solo chi è nella conversazione cambia chi lo vede.",
     "onlyYouLink": "Solo tu puoi aprire questo link.",
@@ -23698,6 +23716,10 @@
     "saved": "Accesso salvato."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Questa pagina non è più pubblica",
+      "text": "Il suo link è stato disattivato, oppure l'indirizzo è sbagliato. Chiedine uno nuovo a chi te l'ha mandato."
+    },
     "signIn": {
       "title": "Accedi per aprire questo link",
       "text": "Dopo l'accesso torni subito qui."

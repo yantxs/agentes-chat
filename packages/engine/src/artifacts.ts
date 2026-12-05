@@ -257,6 +257,19 @@ export interface ArtifactView {
   sharing: FileSharing;
   /** The Drive folder it is in; null = the Drive's top level. */
   folderId: string | null;
+  /**
+   * Its public link (ADR 0277): anyone with `/p/<token>` on this server opens its current version, signed out. Null:
+   * none. It opens only while the workspace allows public links.
+   */
+  publicLink: PublicLink | null;
+}
+
+/** A file's public link (ADR 0277). */
+export interface PublicLink {
+  token: string;
+  since: string;
+  /** Who turned it on. */
+  by: string | null;
 }
 
 /**
@@ -1249,6 +1262,10 @@ function view(a: ArtifactRow, canEdit: boolean): ArtifactView {
     sharing: sharingOf(a),
     access: accessOf(a),
     folderId: a.folderId,
+    publicLink:
+      a.publicToken && a.publicSince
+        ? { token: a.publicToken, since: a.publicSince.toISOString(), by: a.publicBy }
+        : null,
   };
 }
 
@@ -2815,6 +2832,11 @@ export interface PersonArtifactFacts {
    */
   canShare: boolean;
   /**
+   * They may turn its public link on or off (`setPublicLink`, ADR 0277): they edit it and read it where it lives (a
+   * public channel's file too), or it is a file of the Drive itself they made or administer.
+   */
+  canPublish: boolean;
+  /**
    * What its access lets them do (ADR 0202): `view` shows it read only, with Pedir para editar. `canEdit` (its kind's
    * own editing: a table, a new version of a file) needs `edit` too.
    */
@@ -2949,6 +2971,8 @@ export async function withPersonFacts<
     canDelete: a.inDrive && deletable.has(a.id),
     audience: a.channelId ? (audience.get(a.channelId) ?? { kind: "dm", with: null }) : { kind: "workspace" },
     canShare: a.inDrive && (a.channelId ? closed.has(a.channelId) && readsThere.has(a.channelId) : keeps(a)),
+    canPublish:
+      a.inDrive && edits(a) && (a.channelId ? !closed.has(a.channelId) || readsThere.has(a.channelId) : keeps(a)),
     canEdit: a.canEdit && edits(a),
     myAccess: edits(a) ? ("edit" as const) : ("view" as const),
     conversation: conversations.get(a.id) ?? null,
@@ -3066,6 +3090,172 @@ export async function setFileSharing(
   // Who sees it changed: the Drive lists, and the open pages of a file of the Drive itself, read it again.
   await publishListChanged(deps.pubsub, orgId, "artifacts");
   return artifact;
+}
+
+// ── Public links (ADR 0277) ──────────────────────────────────────────────────
+
+/** A public link's token: 24 random bytes in base64url. */
+const PUBLIC_TOKEN = /^[A-Za-z0-9_-]{32}$/;
+
+/** Where a public link opens, on the server's own address. */
+export const publicFilePath = (token: string) => `/p/${token}`;
+
+const newPublicToken = () => Buffer.from(crypto.getRandomValues(new Uint8Array(24))).toString("base64url");
+
+/** Whether the workspace lets files have a public link (ADR 0277): on until an admin turns it off. */
+export async function publicLinksOn(db: Executor, orgId: string) {
+  const [row] = await db
+    .select({ on: schema.organizationSettings.publicLinks })
+    .from(schema.organizationSettings)
+    .where(eq(schema.organizationSettings.orgId, orgId));
+  return row?.on ?? true;
+}
+
+/**
+ * Turns a file's public link on or off (ADR 0277). Whoever may change who sees it (`setFileSharing`'s rule: who
+ * reads it where it lives and edits it) may; a public channel's file too, since a link reaches past the workspace.
+ * On again while on keeps the same link; off clears it, and a new one is a new address. Audited; its conversation
+ * and the workspace's Drive lists hear of it.
+ */
+export async function setPublicLink(
+  deps: ArtifactDeps,
+  userId: string,
+  orgId: string,
+  artifactId: string,
+  on: boolean,
+): Promise<ArtifactView> {
+  const { db } = deps;
+  const a = await readable(deps, { type: "person", userId }, orgId, artifactId);
+  if (!a.inDrive) throw new ValidationError(`a ${a.kind} lives in its conversation`, "artifact.not_in_drive");
+  if (!(await readsItThere(db, userId, orgId, a)) || !(await personEdits(db, userId, orgId, a))) {
+    throw new ForbiddenError(
+      a.channelId
+        ? "Only who edits the file in its conversation gives it a public link"
+        : "Only who made the file and administrators give it a public link",
+      "artifact.public_link_forbidden",
+    );
+  }
+  if (on && !(await publicLinksOn(db, orgId))) {
+    throw new ForbiddenError("This workspace has public links turned off", "artifact.public_links_off");
+  }
+  if (on === Boolean(a.publicToken)) return view(a, editableKind(a.kind));
+  const row = await db.transaction(async (tx) => {
+    const [saved] = await tx
+      .update(artifacts)
+      .set(
+        on
+          ? { publicToken: newPublicToken(), publicSince: new Date(), publicBy: userId }
+          : { publicToken: null, publicSince: null, publicBy: null },
+      )
+      .where(and(eq(artifacts.id, a.id), eq(artifacts.orgId, orgId)))
+      .returning();
+    if (!saved) throw new NotFoundError("Artifact not found");
+    await recordAudit(tx, {
+      orgId,
+      actor: { type: "person", id: userId },
+      action: on ? "artifact.public_link_created" : "artifact.public_link_revoked",
+      target: { type: "artifact", id: a.id },
+      details: {},
+    });
+    return saved;
+  });
+  const artifact = view(row, editableKind(row.kind));
+  if (a.channelId) {
+    await publishChannelEvent(deps.pubsub, { type: "artifact.updated", channelId: a.channelId, artifact });
+  }
+  await publishListChanged(deps.pubsub, orgId, "artifacts");
+  return artifact;
+}
+
+/**
+ * `publish_artifact` (ADR 0277): the agent reaches the file, and the person behind its run, who approved the call,
+ * gives it the link or takes it away under their own rule (`setPublicLink`).
+ */
+export async function setPublicLinkForAgent(
+  deps: ArtifactDeps,
+  actor: Extract<ArtifactActor, { type: "agent" }>,
+  personId: string,
+  orgId: string,
+  artifactId: string,
+  on: boolean,
+) {
+  await readable(deps, actor, orgId, artifactId);
+  return setPublicLink(deps, personId, orgId, artifactId, on);
+}
+
+/**
+ * What a public link serves (ADR 0277), and how: `page` an HTML page shown as one (on an opaque origin, with its
+ * network), `inline` what a browser shows itself (a PDF, a picture, a video), `download` the rest.
+ */
+export interface PublicFile {
+  body: Uint8Array;
+  contentType: string;
+  filename: string;
+  show: "page" | "inline" | "download";
+}
+
+/** Types a browser shows in its own viewer. */
+const SHOWN_INLINE =
+  /^(application\/pdf|image\/(png|jpeg|gif|webp|avif|svg\+xml)|video\/(mp4|webm|ogg)|audio\/(mpeg|mp4|ogg|wav|webm|aac|flac)|text\/plain)(;|$)/;
+
+/**
+ * A public link's file (ADR 0277): the current version of the file whose link it is, signed out. Null when no file
+ * has that link now: a wrong or ended token, a file in the trash, a workspace that turned public links off, is
+ * suspended or is being deleted. A document and a table open as their PDF, an HTML page as a page, an uploaded file
+ * as it was sent; the other kinds download in their own format.
+ */
+export async function publicFile(deps: ArtifactDeps, token: string): Promise<PublicFile | null> {
+  if (!PUBLIC_TOKEN.test(token)) return null;
+  const { db } = deps;
+  const [found] = await db
+    .select({ a: artifacts, standing: schema.organizations.standing, deletion: schema.organizations.deletionDueAt })
+    .from(artifacts)
+    .innerJoin(schema.organizations, eq(schema.organizations.id, artifacts.orgId))
+    .where(and(eq(artifacts.publicToken, token), isNull(artifacts.deletedAt)));
+  if (!found?.a.inDrive || found.standing === "suspended" || found.deletion) return null;
+  const a = found.a;
+  if (!(await publicLinksOn(db, a.orgId))) return null;
+  const v = await versionRow(db, a);
+  if (isLiveArtifactKind(a.kind)) {
+    const document = a.kind === "document";
+    const out = await liveFile(deps, a, a.kind, v, document ? { format: "pdf" } : {});
+    return { ...out, show: document ? "inline" : "download" };
+  }
+  const object = await readVersion(deps, a, v);
+  if (a.kind === "file") {
+    const filename = v.fileName ?? fileName(a, v.version, "bin");
+    const contentType = fileContentType(filename, v.contentType);
+    const show = /^text\/html(;|$)/.test(contentType) ? "page" : SHOWN_INLINE.test(contentType) ? "inline" : "download";
+    return { body: object.body, contentType, filename, show };
+  }
+  const content = decode(a.kind, object.body);
+  if (content.kind === "html") {
+    return {
+      body: object.body,
+      contentType: "text/html; charset=utf-8",
+      filename: fileName(a, v.version, "html"),
+      show: "page",
+    };
+  }
+  if (content.kind === "table") {
+    const body = markdownToPdf(tableToMarkdown(content.columns, content.rows), { title: a.title });
+    return { body, contentType: "application/pdf", filename: fileName(a, v.version, "pdf"), show: "inline" };
+  }
+  if (content.kind === "diff") {
+    const body = new TextEncoder().encode(diffToPatch(content.files));
+    return {
+      body,
+      contentType: "text/x-diff; charset=utf-8",
+      filename: fileName(a, v.version, "patch"),
+      show: "download",
+    };
+  }
+  return {
+    body: object.body,
+    contentType: object.contentType,
+    filename: fileName(a, v.version, EXTENSIONS[a.kind]),
+    show: "download",
+  };
 }
 
 /** What Compartilhar sends (ADR 0202): `FileAccess` without what the server works out. */

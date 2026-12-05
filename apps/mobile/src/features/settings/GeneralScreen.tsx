@@ -334,6 +334,15 @@ export function GeneralScreen() {
         disabled={!editable || !settings.data}
         onPress={() => save({ actionCheck: !(settings.data?.actionCheck ?? true) })}
       />
+      {/* Public links to files (ADR 0277): off ends every link the workspace had. */}
+      <GroupedRow
+        label={t("settings.publicLinks")}
+        labelLines={2}
+        hint={{ name: t("common.about", { label: t("settings.publicLinks") }), text: t("settings.publicLinksHelp") }}
+        toggle={settings.data?.publicLinks ?? true}
+        disabled={!editable || !settings.data}
+        onPress={() => save({ publicLinks: !(settings.data?.publicLinks ?? true) })}
+      />
     </GroupedList>
   );
   // The workspace's level reaches private agents too: owners and administrators only (ADR 0085 addendum of 2026-11-17).

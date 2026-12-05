@@ -24,7 +24,7 @@ export function isPageRequest(headers: Headers, method: string): boolean {
   return html >= 0 && (json < 0 || html < json);
 }
 
-export type PageCause = "signIn" | "file" | "link" | "version" | "format" | "busy" | "server" | "other";
+export type PageCause = "signIn" | "file" | "link" | "publicFile" | "version" | "format" | "busy" | "server" | "other";
 
 /** What went wrong, from the API's answer: a file's absence and no access to it are one cause, as the API keeps them. */
 export function causeOf(status: number, code: string, path: string): PageCause {
@@ -112,6 +112,7 @@ const ACTION_KEY: Record<PageCause, string> = {
   signIn: "signIn",
   file: "open",
   link: "open",
+  publicFile: "open",
   version: "latest",
   format: "file",
   busy: "retry",

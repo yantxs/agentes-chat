@@ -5500,6 +5500,7 @@
         "draft": "Menyimpan draf"
       },
       "vault_make_password": "Buat kata sandi",
+      "publish_artifact": "Beri file tautan publik",
       "pg_query": "Kueri {{target}}",
       "request_approval": {
         "merge": "Lakukan merge {{target}}",
@@ -15327,6 +15328,7 @@
       "read_artifact": "Baca file di Drive",
       "list_artifacts": "Daftar file Drive",
       "share_artifact": "Bagikan file",
+      "publish_artifact": "Terbitkan file",
       "send_file_to_url": "Kirim file ke aplikasi",
       "read_spreadsheet": "Baca spreadsheet",
       "edit_spreadsheet": "Ubah spreadsheet",
@@ -16640,6 +16642,8 @@
       "formatUnavailable": "File ini tidak bisa disimpan dalam format itu.",
       "sharingOpen": "Seluruh ruang kerja sudah bisa melihat file ini.",
       "sharingForbidden": "Hanya yang ada di percakapan file ini yang bisa mengubah siapa yang melihatnya.",
+      "publicLinkForbidden": "Hanya yang mengedit file di tempatnya berada yang dapat memberinya tautan publik.",
+      "publicLinksOff": "Tautan publik dimatikan di ruang kerja ini.",
       "sharingEmpty": "Pilih siapa yang melihat.",
       "sharingTooMany": "Pilih paling banyak {{max}} orang dan {{max}} peran.",
       "notInDrive": "Ini hanya ada di percakapannya, jadi tidak bisa dibagikan.",
@@ -18731,6 +18735,8 @@
     "timezone": "Zona waktu",
     "timezoneHelp": "Rutinitas dan ringkasan memakai zona waktu ini.",
     "actionCheck": "Agen memeriksa apa yang sudah dilakukan tim",
+    "publicLinks": "Tautan publik untuk file",
+    "publicLinksHelp": "Siapa pun yang punya tautan publik sebuah file dapat membukanya tanpa masuk, juga dari luar ruang kerja. Mematikannya langsung mengakhiri semua tautan.",
     "actionCheckPersonal": "Agen memeriksa apa yang sudah dilakukan",
     "actionCheckHelp": "Sebelum mengirim email, pesan, atau pull request, agen memeriksa apakah ada anggota tim yang sudah melakukannya ke orang atau tempat yang sama dalam 30 hari terakhir, dan tidak mengulanginya.",
     "actionCheckHelpPersonal": "Sebelum mengirim email atau pesan, agen memeriksa apakah kamu atau agen lain sudah melakukannya ke orang atau tempat yang sama dalam 30 hari terakhir, dan tidak mengulanginya.",
@@ -20044,6 +20050,10 @@
     "share_artifact": {
       "label": "Bagikan file",
       "description": "Membawa ke percakapan ini file yang dibuatnya di percakapan lain (misalnya pesan langsung), jika orang yang meminta punya akses."
+    },
+    "publish_artifact": {
+      "label": "Terbitkan file",
+      "description": "Memberi file Drive tautan publik yang bisa dibuka siapa pun tanpa masuk, setelah orang yang meminta menyetujuinya."
     },
     "send_file_to_url": {
       "label": "Kirim file ke aplikasi",
@@ -22219,6 +22229,14 @@
     "adminsPersonal": "Orang yang mengelola ruang ini juga bisa melihatnya.",
     "copyLink": "Salin tautan",
     "copied": "Tautan disalin.",
+    "public": {
+      "toggle": "Siapa pun yang punya tautan",
+      "hint": "Membuka versi terbaru tanpa masuk, juga dari luar ruang kerja.",
+      "copy": "Salin tautan publik",
+      "on": "Tautan publik aktif dan sudah disalin.",
+      "off": "Tautan publik mati. Alamat lama tidak membuka apa pun lagi.",
+      "disabled": "Tautan publik dimatikan di ruang kerja ini."
+    },
     "onlyHere": "Orang di luar percakapan ini tidak akan bisa membuka tautannya.",
     "readOnly": "Hanya yang ada di percakapan yang bisa mengubah siapa yang melihat.",
     "onlyYouLink": "Hanya kamu yang bisa membuka tautan ini.",
@@ -22251,6 +22269,10 @@
     "saved": "Akses disimpan."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Halaman ini tidak lagi publik",
+      "text": "Tautannya sudah dimatikan, atau alamatnya salah. Minta yang baru kepada pengirimnya."
+    },
     "signIn": {
       "title": "Masuk untuk membuka tautan ini",
       "text": "Setelah masuk, kamu langsung kembali ke sini."

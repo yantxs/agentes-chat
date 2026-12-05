@@ -5687,6 +5687,7 @@
         "draft": "Taslak kaydetme"
       },
       "vault_make_password": "Parola oluştur",
+      "publish_artifact": "Bir dosyaya herkese açık bağlantı ver",
       "pg_query": "{{target}} sorgula",
       "request_approval": {
         "merge": "{{target}} birleştir",
@@ -15791,6 +15792,7 @@
       "read_artifact": "Drive'daki dosyayı oku",
       "list_artifacts": "Drive dosyalarını listele",
       "share_artifact": "Dosyayı paylaş",
+      "publish_artifact": "Dosyayı yayımla",
       "send_file_to_url": "Uygulamaya dosya gönder",
       "read_spreadsheet": "E-tabloyu oku",
       "edit_spreadsheet": "E-tabloyu düzenle",
@@ -17142,6 +17144,8 @@
       "formatUnavailable": "Bu dosya o biçimde kaydedilemez.",
       "sharingOpen": "Tüm çalışma alanı bu dosyayı zaten görüyor.",
       "sharingForbidden": "Kimin göreceğini yalnızca dosyanın sohbetindekiler değiştirebilir.",
+      "publicLinkForbidden": "Dosyaya herkese açık bağlantıyı yalnızca dosyayı bulunduğu yerde düzenleyen kişi verebilir.",
+      "publicLinksOff": "Bu çalışma alanında herkese açık bağlantılar kapalı.",
       "sharingEmpty": "Kimin göreceğini seçin.",
       "sharingTooMany": "En fazla {{max}} kişi ve {{max}} rol seçin.",
       "notInDrive": "Bu yalnızca kendi sohbetinde yaşıyor, bu yüzden paylaşılamaz.",
@@ -19262,6 +19266,8 @@
     "timezone": "Saat dilimi",
     "timezoneHelp": "Rutinler ve özetler bu saat dilimini kullanır.",
     "actionCheck": "Ajanlar ekibin zaten yaptıklarını kontrol eder",
+    "publicLinks": "Dosyalar için herkese açık bağlantılar",
+    "publicLinksHelp": "Bir dosyanın herkese açık bağlantısına sahip olan herkes, oturum açmadan ve çalışma alanı dışından da dosyayı açar. Kapatmak tüm bağlantıları hemen sonlandırır.",
     "actionCheckPersonal": "Ajanlar zaten yapılanları kontrol eder",
     "actionCheckHelp": "Bir e-posta, mesaj ya da pull request'ten önce ajan, son 30 günde ekipten birinin aynı kişiye ya da yere bunu zaten yapıp yapmadığını kontrol eder ve tekrarlamaz.",
     "actionCheckHelpPersonal": "Bir e-posta ya da mesajdan önce ajan, son 30 günde sizin ya da başka bir ajanın aynı kişiye veya yere bunu zaten yapıp yapmadığını kontrol eder ve tekrarlamaz.",
@@ -20597,6 +20603,10 @@
     "share_artifact": {
       "label": "Dosya paylaş",
       "description": "Başka bir sohbette (örneğin doğrudan mesajda) oluşturduğu bir dosyayı, isteyen kişinin erişimi varsa bu sohbete getirir."
+    },
+    "publish_artifact": {
+      "label": "Dosyayı yayımla",
+      "description": "İsteyen kişi onayladıktan sonra bir Drive dosyasına herkesin oturum açmadan açabileceği bir bağlantı verir."
     },
     "send_file_to_url": {
       "label": "Uygulamaya dosya gönder",
@@ -22769,6 +22779,14 @@
     "adminsPersonal": "Burayı yöneten kişiler de görür.",
     "copyLink": "Bağlantıyı kopyala",
     "copied": "Bağlantı kopyalandı.",
+    "public": {
+      "toggle": "Bağlantıya sahip herkes",
+      "hint": "Güncel sürümü oturum açmadan, çalışma alanı dışından da açar.",
+      "copy": "Herkese açık bağlantıyı kopyala",
+      "on": "Herkese açık bağlantı açıldı ve kopyalandı.",
+      "off": "Herkese açık bağlantı kapatıldı. Eski adres artık hiçbir şey açmıyor.",
+      "disabled": "Bu çalışma alanında herkese açık bağlantılar kapalı."
+    },
     "onlyHere": "Bu sohbette olmayanlar bağlantıyı açamaz.",
     "readOnly": "Kimin göreceğini yalnızca sohbettekiler değiştirebilir.",
     "onlyYouLink": "Bu bağlantıyı yalnızca siz açabilirsiniz.",
@@ -22801,6 +22819,10 @@
     "saved": "Erişim kaydedildi."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Bu sayfa artık herkese açık değil",
+      "text": "Bağlantısı kapatıldı ya da adres yanlış. Gönderen kişiden yenisini isteyin."
+    },
     "signIn": {
       "title": "Bu bağlantıyı açmak için giriş yapın",
       "text": "Giriş yaptıktan sonra doğrudan buraya dönersiniz."

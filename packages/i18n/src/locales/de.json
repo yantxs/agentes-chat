@@ -5719,6 +5719,7 @@
         "draft": "Einen Entwurf speichern"
       },
       "vault_make_password": "Ein Passwort erstellen",
+      "publish_artifact": "Einer Datei einen öffentlichen Link geben",
       "pg_query": "{{target}} abfragen",
       "request_approval": {
         "merge": "{{target}} mergen",
@@ -15871,6 +15872,7 @@
       "read_artifact": "Datei in Drive lesen",
       "list_artifacts": "Dateien in Drive auflisten",
       "share_artifact": "Datei teilen",
+      "publish_artifact": "Datei veröffentlichen",
       "send_file_to_url": "Datei an eine App senden",
       "read_spreadsheet": "Tabelle lesen",
       "edit_spreadsheet": "Tabelle bearbeiten",
@@ -17222,6 +17224,8 @@
       "formatUnavailable": "Diese Datei kann nicht in diesem Format gespeichert werden.",
       "sharingOpen": "Der ganze Workspace sieht diese Datei schon.",
       "sharingForbidden": "Nur wer in der Unterhaltung der Datei ist, ändert, wer sie sieht.",
+      "publicLinkForbidden": "Nur wer die Datei dort bearbeitet, wo sie liegt, gibt ihr einen öffentlichen Link.",
+      "publicLinksOff": "In diesem Workspace sind öffentliche Links ausgeschaltet.",
       "sharingEmpty": "Wähle, wer es sieht.",
       "sharingTooMany": "Wähle höchstens {{max}} Personen und {{max}} Rollen.",
       "notInDrive": "Das gibt es nur in seiner Unterhaltung, deshalb kann es nicht geteilt werden.",
@@ -19342,6 +19346,8 @@
     "timezone": "Zeitzone",
     "timezoneHelp": "Routinen und Zusammenfassungen nutzen diese Zeitzone.",
     "actionCheck": "Agenten prüfen, was das Team schon getan hat",
+    "publicLinks": "Öffentliche Links zu Dateien",
+    "publicLinksHelp": "Wer den öffentlichen Link einer Datei hat, öffnet sie ohne Anmeldung, auch außerhalb des Workspace. Ausschalten beendet sofort alle Links.",
     "actionCheckPersonal": "Agenten prüfen, was schon erledigt wurde",
     "actionCheckHelp": "Vor einer E-Mail, einer Nachricht oder einem Pull Request prüft der Agent, ob jemand im Team das in den letzten 30 Tagen schon bei derselben Person oder am selben Ort getan hat, und wiederholt es nicht.",
     "actionCheckHelpPersonal": "Vor einer E-Mail oder Nachricht prüft der Agent, ob du oder ein anderer Agent das in den letzten 30 Tagen schon bei derselben Person oder am selben Ort getan hat, und wiederholt es nicht.",
@@ -20683,6 +20689,10 @@
     "share_artifact": {
       "label": "Datei teilen",
       "description": "Holt eine Datei, die er in einer anderen Unterhaltung (etwa einer Direktnachricht) erstellt hat, in diese Unterhaltung, wenn die anfragende Person Zugriff hat."
+    },
+    "publish_artifact": {
+      "label": "Datei veröffentlichen",
+      "description": "Gibt einer Drive-Datei einen öffentlichen Link, den jeder ohne Anmeldung öffnet, sobald die Person, die darum gebeten hat, zustimmt."
     },
     "send_file_to_url": {
       "label": "Datei an eine App senden",
@@ -22855,6 +22865,14 @@
     "adminsPersonal": "Wer hier alles verwaltet, sieht es auch.",
     "copyLink": "Link kopieren",
     "copied": "Link kopiert.",
+    "public": {
+      "toggle": "Alle mit dem Link",
+      "hint": "Öffnet die aktuelle Version ohne Anmeldung, auch außerhalb des Workspace.",
+      "copy": "Öffentlichen Link kopieren",
+      "on": "Öffentlicher Link an und kopiert.",
+      "off": "Öffentlicher Link aus. Die alte Adresse öffnet nichts mehr.",
+      "disabled": "Öffentliche Links sind in diesem Workspace ausgeschaltet."
+    },
     "onlyHere": "Wer nicht in dieser Unterhaltung ist, kann den Link nicht öffnen.",
     "readOnly": "Nur wer in der Unterhaltung ist, ändert, wer es sieht.",
     "onlyYouLink": "Nur du kannst diesen Link öffnen.",
@@ -22887,6 +22905,10 @@
     "saved": "Zugriff gespeichert."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Diese Seite ist nicht mehr öffentlich",
+      "text": "Ihr Link wurde ausgeschaltet, oder die Adresse ist falsch. Bitte die Person, die ihn geschickt hat, um einen neuen."
+    },
     "signIn": {
       "title": "Melde dich an, um diesen Link zu öffnen",
       "text": "Nach der Anmeldung kommst du direkt hierher zurück."

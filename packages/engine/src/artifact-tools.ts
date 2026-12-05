@@ -1,3 +1,4 @@
+import { namesLabel, namesOf } from "./approvals";
 import {
   ARTIFACT_KINDS,
   type ArtifactActor,
@@ -15,6 +16,8 @@ import {
   liveFileHint,
   moveArtifacts,
   moveToSharedDrive,
+  publicFilePath,
+  setPublicLinkForAgent,
   shareArtifact,
   TEXT_ARTIFACT_KINDS,
   tableToCsv,
@@ -22,6 +25,7 @@ import {
 } from "./artifacts";
 import { folderByPath, folderPath } from "./drive-folders";
 import type { ModelFile } from "./file-reader";
+import { getMembership } from "./organizations";
 import { personBehindCall } from "./requester";
 import { replyThreadOf } from "./runs";
 import type { ToolContext, ToolDefinition, ToolOutput, ToolSource } from "./tools/types";
@@ -189,7 +193,14 @@ async function landed(deps: ArtifactDeps, ctx: ToolContext, artifactId: string, 
  * channel and thread (`placeFile`), or with `shared_drive` in the workspace's
  * Drive; the reply carries `meta.artifacts` for the preview card.
  */
-export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
+/** `publish_artifact`'s tool name (ADR 0277). */
+export const PUBLISH_ARTIFACT_TOOL = "publish_artifact";
+
+/**
+ * `publicUrl`: the server's own address, for the link `publish_artifact` gives back (ADR 0277). Without it the tool
+ * isn't offered.
+ */
+export function createArtifactToolSource(deps: ArtifactDeps, options: { publicUrl?: string } = {}): ToolSource {
   const tools: ToolDefinition[] = [
     {
       name: "create_artifact",
@@ -454,5 +465,77 @@ export function createArtifactToolSource(deps: ArtifactDeps): ToolSource {
       },
     },
   ];
+  const publicUrl = options.publicUrl?.replace(/\/+$/, "");
+  if (publicUrl) tools.push(publishArtifactTool(deps, publicUrl));
   return { name: "artifacts", tools: async () => tools };
+}
+
+const NOBODY_TO_PUBLISH =
+  "Nobody is behind this run to approve a public link: nothing was published. A person can turn the link on in the file's Compartilhar.";
+
+/**
+ * A file's public link (ADR 0277): anyone with it opens the file signed out, so a person approves every link an agent
+ * asks for, and it is theirs: the person behind the run, under their own rule for who may give a file a link.
+ * Taking a link away asks nobody.
+ */
+function publishArtifactTool(deps: ArtifactDeps, publicUrl: string): ToolDefinition {
+  const on = (input: Record<string, unknown>) => input.public !== false;
+  return {
+    name: PUBLISH_ARTIFACT_TOOL,
+    description:
+      "Give a file of the Drive a public link, or take it away (`public: false`). Anyone with the link opens the file's current version without signing in, also outside the workspace: an HTML page opens as a web page (with internet), a document or a table as its PDF, an uploaded file as it was sent. Make the file first (`create_artifact`, e.g. an HTML page), then publish it when someone asks for a link to share or to show people outside. The person behind this run approves it on a card before the link exists; then give them the link. A new version shows at the same link. Never publish what they didn't ask to make public.",
+    scope: "drive:write",
+    sensitive: true,
+    asksNobody: (input) => !on(input),
+    inputSchema: {
+      type: "object",
+      properties: {
+        artifact_id: { type: "string", minLength: 36, maxLength: 36 },
+        public: { type: "boolean", description: "false takes the link away. Default true." },
+      },
+      required: ["artifact_id"],
+      additionalProperties: false,
+    },
+    describe: (input) =>
+      on(input)
+        ? {
+            title: "Give a file a public link",
+            detail: "Anyone with the link opens it without signing in, also outside the workspace.",
+          }
+        : { title: "Take a file's public link away" },
+    // Theirs to approve: the link is given in their name. A call nobody is behind has nobody to ask.
+    async approvers(_input, ctx) {
+      const person = await personBehindCall(ctx);
+      if (!person || !(await getMembership(ctx.db, person, ctx.orgId)))
+        return { ok: false, message: NOBODY_TO_PUBLISH };
+      return {
+        ok: true,
+        approvers: {
+          userIds: [person],
+          label: namesLabel(await namesOf(ctx.db, [person])),
+          requestedBy: null,
+          requesterDecides: false,
+          required: true,
+        },
+      };
+    },
+    async execute(input, ctx) {
+      try {
+        const person = await personBehindCall(ctx);
+        if (!person) return { content: NOBODY_TO_PUBLISH, isError: true };
+        const actor = actorOf(ctx) as Extract<ArtifactActor, { type: "agent" }>;
+        const a = await setPublicLinkForAgent(deps, actor, person, ctx.orgId, str(input.artifact_id), on(input));
+        if (!a.publicLink) {
+          return { content: `"${a.title}" has no public link now: the address it had opens nothing.` };
+        }
+        const url = `${publicUrl}${publicFilePath(a.publicLink.token)}`;
+        return {
+          content: `"${a.title}" is public at ${url} . Give them this link. Anyone with it opens the file's current version without signing in; a new version shows there too. It stops opening when someone takes the link away in Compartilhar, or the workspace turns public links off.`,
+          data: { artifact: { id: a.id, version: a.version, title: a.title }, url },
+        };
+      } catch (error) {
+        return failed(error);
+      }
+    },
+  };
 }

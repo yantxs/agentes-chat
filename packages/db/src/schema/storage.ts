@@ -274,6 +274,14 @@ export const artifacts = pgTable(
     updatedByType: text().notNull(),
     updatedById: text().notNull(),
     deletedAt: timestamp({ withTimezone: true }),
+    /**
+     * Its public link (ADR 0277): anyone with `/p/<publicToken>` opens its current version, signed out. Null: none.
+     * A new link is a new token; turning it off (or the workspace turning public links off) clears it.
+     */
+    publicToken: text(),
+    publicSince: timestamp({ withTimezone: true }),
+    /** Who turned the link on: a person's id. */
+    publicBy: text(),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
@@ -282,6 +290,7 @@ export const artifacts = pgTable(
     index().on(t.channelId),
     index().on(t.folderId),
     uniqueIndex().on(t.conversationChannelId),
+    uniqueIndex().on(t.publicToken),
   ],
 );
 

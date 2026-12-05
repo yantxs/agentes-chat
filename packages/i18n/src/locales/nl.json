@@ -5716,6 +5716,7 @@
         "draft": "Een concept opslaan"
       },
       "vault_make_password": "Een wachtwoord maken",
+      "publish_artifact": "Een bestand een openbare link geven",
       "pg_query": "{{target}} bevragen",
       "request_approval": {
         "merge": "{{target}} mergen",
@@ -15936,6 +15937,7 @@
       "read_artifact": "Bestand in Drive lezen",
       "list_artifacts": "Drive-bestanden weergeven",
       "share_artifact": "Bestand delen",
+      "publish_artifact": "Bestand publiceren",
       "send_file_to_url": "Bestand naar een app sturen",
       "read_spreadsheet": "Spreadsheet lezen",
       "edit_spreadsheet": "Spreadsheet bewerken",
@@ -17287,6 +17289,8 @@
       "formatUnavailable": "Dit bestand kan niet in dat formaat worden opgeslagen.",
       "sharingOpen": "De hele werkruimte ziet dit bestand al.",
       "sharingForbidden": "Alleen wie in het gesprek van het bestand zit, verandert wie het ziet.",
+      "publicLinkForbidden": "Alleen wie het bestand bewerkt waar het staat, geeft het een openbare link.",
+      "publicLinksOff": "Openbare links staan uit in deze werkruimte.",
       "sharingEmpty": "Kies wie het ziet.",
       "sharingTooMany": "Kies hoogstens {{max}} mensen en {{max}} rollen.",
       "notInDrive": "Dit bestaat alleen in zijn gesprek, dus het kan niet worden gedeeld.",
@@ -19407,6 +19411,8 @@
     "timezone": "Tijdzone",
     "timezoneHelp": "Routines en samenvattingen gebruiken deze tijdzone.",
     "actionCheck": "Agents checken wat het team al deed",
+    "publicLinks": "Openbare links naar bestanden",
+    "publicLinksHelp": "Iedereen met de openbare link van een bestand opent het zonder in te loggen, ook buiten de werkruimte. Uitzetten beëindigt meteen alle links.",
     "actionCheckPersonal": "Agents checken wat al gedaan is",
     "actionCheckHelp": "Voor een e-mail, bericht of pull request checkt de agent of iemand in het team dat in de afgelopen 30 dagen al bij dezelfde persoon of plek deed, en herhaalt het niet.",
     "actionCheckHelpPersonal": "Voor een e-mail of een bericht checkt de agent of jij of een andere agent dat de afgelopen 30 dagen al bij dezelfde persoon of plek deed, en doet het niet nog eens.",
@@ -20755,6 +20761,10 @@
     "share_artifact": {
       "label": "Bestand delen",
       "description": "Haalt een bestand dat in een ander gesprek is gemaakt (zoals een DM) naar dit gesprek, als de vrager er toegang toe heeft."
+    },
+    "publish_artifact": {
+      "label": "Bestand publiceren",
+      "description": "Geeft een Drive-bestand een openbare link die iedereen zonder inloggen opent, nadat wie erom vroeg het goedkeurt."
     },
     "send_file_to_url": {
       "label": "Bestand naar een app sturen",
@@ -23034,6 +23044,14 @@
     "adminsPersonal": "De mensen die deze ruimte beheren zien het ook.",
     "copyLink": "Link kopiëren",
     "copied": "Link gekopieerd.",
+    "public": {
+      "toggle": "Iedereen met de link",
+      "hint": "Opent de huidige versie zonder inloggen, ook buiten de werkruimte.",
+      "copy": "Openbare link kopiëren",
+      "on": "Openbare link aan en gekopieerd.",
+      "off": "Openbare link uit. Het oude adres opent niets meer.",
+      "disabled": "Openbare links staan uit in deze werkruimte."
+    },
     "onlyHere": "Wie niet in dit gesprek zit, kan de link niet openen.",
     "readOnly": "Alleen wie in het gesprek zit, verandert wie het ziet.",
     "onlyYouLink": "Alleen jij kunt deze link openen.",
@@ -23066,6 +23084,10 @@
     "saved": "Toegang opgeslagen."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Deze pagina is niet meer openbaar",
+      "text": "De link is uitgezet, of het adres klopt niet. Vraag wie hem stuurde om een nieuwe."
+    },
     "signIn": {
       "title": "Log in om deze link te openen",
       "text": "Na het inloggen kom je meteen hier terug."

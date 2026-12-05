@@ -325,6 +325,14 @@ export function createMockArtifacts(
             : { mode: "conversation", userIds: [], roleIds: [] };
       return view(orgId, s);
     },
+    setPublicLink: async (orgId, id, on) => {
+      record("artifacts.setPublicLink", orgId, id, on);
+      const s = await find(orgId, id);
+      s.meta.publicLink = on
+        ? (s.meta.publicLink ?? { token: "p".repeat(32), since: new Date().toISOString(), by: "u-me" })
+        : null;
+      return view(orgId, s);
+    },
     versions: async (orgId, id) =>
       (await find(orgId, id)).versions.map(({ content: _c, bytes: _b, ...v }) => clone(v)).reverse(),
     fileUrl: (orgId, id, options = {}) => {

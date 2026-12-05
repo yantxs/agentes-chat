@@ -5903,6 +5903,7 @@
         "draft": "Enregistrer un brouillon"
       },
       "vault_make_password": "Créer un mot de passe",
+      "publish_artifact": "Donner un lien public à un fichier",
       "pg_query": "Interroger {{target}}",
       "request_approval": {
         "merge": "Faire le merge de {{target}}",
@@ -16416,6 +16417,7 @@
       "read_artifact": "Lire un fichier dans Drive",
       "list_artifacts": "Lister les fichiers Drive",
       "share_artifact": "Partager un fichier",
+      "publish_artifact": "Publier le fichier",
       "send_file_to_url": "Envoyer un fichier à une app",
       "read_spreadsheet": "Lire une feuille de calcul",
       "edit_spreadsheet": "Modifier une feuille de calcul",
@@ -17803,6 +17805,8 @@
       "formatUnavailable": "Ce fichier ne peut pas être enregistré dans ce format.",
       "sharingOpen": "Tout l'espace de travail voit déjà ce fichier.",
       "sharingForbidden": "Seules les personnes de la conversation du fichier changent qui le voit.",
+      "publicLinkForbidden": "Seule une personne qui modifie le fichier là où il se trouve peut lui donner un lien public.",
+      "publicLinksOff": "Les liens publics sont désactivés dans cet espace de travail.",
       "sharingEmpty": "Choisissez qui le voit.",
       "sharingTooMany": "Choisissez au plus {{max}} personnes et {{max}} rôles.",
       "notInDrive": "Ceci ne vit que dans sa conversation, il ne peut donc pas être partagé.",
@@ -19952,6 +19956,8 @@
     "timezone": "Fuseau horaire",
     "timezoneHelp": "Les routines et les résumés utilisent ce fuseau horaire.",
     "actionCheck": "Les agents vérifient ce que l'équipe a déjà fait",
+    "publicLinks": "Liens publics des fichiers",
+    "publicLinksHelp": "Toute personne ayant le lien public d'un fichier l'ouvre sans se connecter, même hors de l'espace de travail. Les désactiver met fin à tous les liens immédiatement.",
     "actionCheckPersonal": "Les agents vérifient ce qui a déjà été fait",
     "actionCheckHelp": "Avant un e-mail, un message ou une pull request, l'agent vérifie si quelqu'un de l'équipe l'a déjà fait pour la même personne ou au même endroit dans les 30 derniers jours, et ne le refait pas.",
     "actionCheckHelpPersonal": "Avant un e-mail ou un message, l'agent vérifie si vous ou un autre agent l'avez déjà fait auprès de la même personne ou au même endroit ces 30 derniers jours, et ne le refait pas.",
@@ -21332,6 +21338,10 @@
     "share_artifact": {
       "label": "Partager un fichier",
       "description": "Apporte dans la conversation un fichier qu'il a créé dans une autre (comme un message direct), si la personne qui demande y a accès."
+    },
+    "publish_artifact": {
+      "label": "Publier le fichier",
+      "description": "Donne à un fichier du Drive un lien public que tout le monde ouvre sans se connecter, une fois que la personne qui l'a demandé l'approuve."
     },
     "send_file_to_url": {
       "label": "Envoyer un fichier à une app",
@@ -23651,6 +23661,14 @@
     "adminsPersonal": "Les personnes qui gèrent cet espace le voient aussi.",
     "copyLink": "Copier le lien",
     "copied": "Lien copié.",
+    "public": {
+      "toggle": "Toute personne disposant du lien",
+      "hint": "Ouvre la version actuelle sans connexion, même hors de l'espace de travail.",
+      "copy": "Copier le lien public",
+      "on": "Lien public activé et copié.",
+      "off": "Lien public désactivé. L'ancienne adresse n'ouvre plus rien.",
+      "disabled": "Les liens publics sont désactivés dans cet espace de travail."
+    },
     "onlyHere": "Les personnes hors de cette conversation n'ouvriront pas le lien.",
     "readOnly": "Seules les personnes de la conversation changent qui le voit.",
     "onlyYouLink": "Ce lien ne s'ouvre que pour vous.",
@@ -23683,6 +23701,10 @@
     "saved": "Accès enregistré."
   },
   "linkErrors": {
+    "publicFile": {
+      "title": "Cette page n'est plus publique",
+      "text": "Son lien a été désactivé, ou l'adresse est erronée. Demandez-en un nouveau à la personne qui l'a envoyé."
+    },
     "signIn": {
       "title": "Connectez-vous pour ouvrir ce lien",
       "text": "Une fois connecté, vous revenez directement ici."
